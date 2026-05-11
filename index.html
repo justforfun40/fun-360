@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="petals-container"></div>
+    <div id="blast-container"></div>
+
+    <!-- Page 1: Auth -->
+    <div id="page1" class="page active">
+        <div class="split-screen">
+            <div class="left-half">
+                <div class="chicks-container">
+                    <!-- Cute SVG Chicks -->
+                    <svg class="chick roaming" viewBox="0 0 100 100" width="80" height="80">
+                        <g stroke="#FF8C00" stroke-width="4" stroke-linecap="round">
+                            <line x1="40" y1="80" x2="40" y2="95"/><line x1="40" y1="95" x2="35" y2="95"/>
+                            <line x1="60" y1="80" x2="60" y2="95"/><line x1="60" y1="95" x2="65" y2="95"/>
+                        </g>
+                        <circle cx="50" cy="55" r="35" fill="#FFDF00"/>
+                        <circle cx="35" cy="45" r="4" fill="#222"/><circle cx="65" cy="45" r="4" fill="#222"/>
+                        <circle cx="37" cy="44" r="1.5" fill="#fff"/><circle cx="67" cy="44" r="1.5" fill="#fff"/>
+                        <ellipse cx="30" cy="52" rx="5" ry="3" fill="#FF9999" opacity="0.8"/>
+                        <ellipse cx="70" cy="52" rx="5" ry="3" fill="#FF9999" opacity="0.8"/>
+                        <path d="M45,50 Q50,58 55,50 Z" fill="#FF8C00"/>
+                        <path d="M48,20 Q45,10 55,15 Q50,10 60,20" stroke="#FFDF00" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    </svg>
+                    
+                    <svg class="chick eating" viewBox="0 0 100 100" width="80" height="80">
+                        <g stroke="#FF8C00" stroke-width="4" stroke-linecap="round">
+                            <line x1="40" y1="80" x2="40" y2="95"/><line x1="40" y1="95" x2="35" y2="95"/>
+                            <line x1="60" y1="80" x2="60" y2="95"/><line x1="60" y1="95" x2="65" y2="95"/>
+                        </g>
+                        <circle cx="50" cy="55" r="35" fill="#FFDF00"/>
+                        <circle cx="35" cy="45" r="4" fill="#222"/><circle cx="65" cy="45" r="4" fill="#222"/>
+                        <circle cx="37" cy="44" r="1.5" fill="#fff"/><circle cx="67" cy="44" r="1.5" fill="#fff"/>
+                        <ellipse cx="30" cy="52" rx="5" ry="3" fill="#FF9999" opacity="0.8"/>
+                        <ellipse cx="70" cy="52" rx="5" ry="3" fill="#FF9999" opacity="0.8"/>
+                        <path d="M45,50 Q50,58 55,50 Z" fill="#FF8C00"/>
+                    </svg>
+
+                    <svg class="chick roaming slow" viewBox="0 0 100 100" width="80" height="80">
+                        <g stroke="#FF8C00" stroke-width="4" stroke-linecap="round">
+                            <line x1="40" y1="80" x2="40" y2="95"/><line x1="40" y1="95" x2="35" y2="95"/>
+                            <line x1="60" y1="80" x2="60" y2="95"/><line x1="60" y1="95" x2="65" y2="95"/>
+                        </g>
+                        <circle cx="50" cy="55" r="35" fill="#FFDF00"/>
+                        <circle cx="35" cy="45" r="4" fill="#222"/><circle cx="65" cy="45" r="4" fill="#222"/>
+                        <circle cx="37" cy="44" r="1.5" fill="#fff"/><circle cx="67" cy="44" r="1.5" fill="#fff"/>
+                        <ellipse cx="30" cy="52" rx="5" ry="3" fill="#FF9999" opacity="0.8"/>
+                        <ellipse cx="70" cy="52" rx="5" ry="3" fill="#FF9999" opacity="0.8"/>
+                        <path d="M45,50 Q50,58 55,50 Z" fill="#FF8C00"/>
+                        <path d="M48,20 Q45,10 55,15 Q50,10 60,20" stroke="#FFDF00" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="grass-container">
+                    <!-- Grass elements created via CSS -->
+                </div>
+            </div>
+            <div class="right-half">
+                <div class="auth-container">
+                    <div id="passcode-section">
+                        <input type="text" id="passcode-display" readonly placeholder="Enter Passcode">
+                        <div class="error-msg" id="pass-error">wrong password</div>
+                        <div class="keypad">
+                            <button class="key" data-val="1">1</button>
+                            <button class="key" data-val="2">2</button>
+                            <button class="key" data-val="3">3</button>
+                            <button class="key" data-val="4">4</button>
+                            <button class="key" data-val="5">5</button>
+                            <button class="key" data-val="6">6</button>
+                            <button class="key" data-val="7">7</button>
+                            <button class="key" data-val="8">8</button>
+                            <button class="key" data-val="9">9</button>
+                            <button class="key clear-btn">C</button>
+                            <button class="key" data-val="0">0</button>
+                            <button class="key enter-btn">Go</button>
+                        </div>
+                        <button id="hint-btn">Hint</button>
+                        <div id="hint-msg" class="hidden">Passcode : Emo Telidhu</div>
+                    </div>
+                    
+                    <div id="captcha-section" class="hidden">
+                        <p class="captcha-label">To verify, you were not a Hooman👽👾</p>
+                        <div class="captcha-box">
+                            <span class="equation">1+4=</span>
+                            <input type="text" id="captcha-input" placeholder="Don't use math" autocomplete="off">
+                        </div>
+                        <div class="error-msg" id="captcha-error">wrong</div>
+                        <button id="captcha-submit">Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Memories -->
+    <div id="page2" class="page hidden">
+        <div class="page2-content">
+            <div class="flip-cards-container">
+                <div class="flip-card" data-index="0">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-image: url('assets/1.jpg')"></div>
+                        <div class="flip-card-back">
+                            <p>I hope Uhh get to watch sunsets like these more and more....🌇</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" data-index="1">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-image: url('assets/2.jpg')"></div>
+                        <div class="flip-card-back">
+                            <p>Keep capturing this beautiful Little moments....🤍</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" data-index="2">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-image: url('assets/3.jpg')"></div>
+                        <div class="flip-card-back">
+                            <p>Waiting for tht monster.....😌</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cards-bottom">
+                <div id="final-cards-msg" class="hidden">Better to send me More pics like this😊 or else....🔪</div>
+                <button id="next-to-page3" disabled>Continue</button>
+            </div>
+        </div>
+        
+        <!-- Popup overlay -->
+        <div id="flip-popup" class="hidden popup-overlay">
+            <div class="popup-box">
+                <p>You can flip these pictures</p>
+                <button id="popup-okiee">okiee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Celebration -->
+    <div id="page3" class="page hidden">
+        <div class="cake-container hidden" id="cake-wrapper">
+            <div class="cake">
+                <div class="layer-line line1"></div>
+                <div class="layer-line line2"></div>
+                <div class="frosting"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+                <div class="drip drip4"></div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+        </div>
+        <div class="bday-text-container">
+            <h1 id="happy-bday-text" class="hidden">Happy Birthday Jiiiiooo....</h1>
+            <button id="letter-btn" class="hidden">A letter for Bday Gurll....😊</button>
+        </div>
+
+        <div id="letter-overlay" class="hidden popup-overlay">
+            <div class="letter-paper">
+                <div class="letter-content" id="typewriter-text"></div>
+                <div class="letter-signature hidden" id="typewriter-sig">
+                    ~ By your good annoying kiddo,<br>
+                    known as Satru Drohi,<br>
+                    Praveeenaaaa.....🤧✌️
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
